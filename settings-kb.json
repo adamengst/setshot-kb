@@ -34111,5 +34111,22 @@
     "ai_generated": false,
     "contributed_by_issue": 462,
     "icon_bundle_id": "com.apple.finder"
+  },
+  {
+    "id": "timemachine.tmutil-message",
+    "domain": "timemachine",
+    "key": "destination[0].tmutil",
+    "key_prefix": null,
+    "source": "tmutil",
+    "value_type": "string",
+    "description": null,
+    "ui_location": null,
+    "settings_url": null,
+    "noise": true,
+    "noise_reason": "tmutil's No destinations configured message, which snapshots taken by SetShot 1.0.1 and earlier, and the baselines, recorded as if it were a destination field",
+    "min_macos": null,
+    "notes": null,
+    "ai_generated": false,
+    "contributed_by_issue": 466
   }
 ]
