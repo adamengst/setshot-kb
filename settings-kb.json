@@ -31055,6 +31055,24 @@
     "value_map": null
   },
   {
+    "id": "universalaccess-displayinusestate",
+    "domain": "com.apple.universalaccess",
+    "key": "",
+    "key_prefix": "DisplayInUseState",
+    "source": "plist",
+    "value_type": "any",
+    "description": null,
+    "ui_location": null,
+    "settings_url": null,
+    "noise": true,
+    "noise_reason": "Runtime record of which processes are using the display, with their process IDs, audit tokens, times added and targets. First written by the macOS 27.3 beta (26C5047e) and rewritten constantly, so it added about 600 unrecognized changes to one comparison and about 1,000 to the next.",
+    "min_macos": "27.0",
+    "notes": null,
+    "ai_generated": false,
+    "contributed_by_issue": null,
+    "value_map": null
+  },
+  {
     "id": "mobilephone-uikit-state",
     "domain": "com.apple.mobilephone",
     "key": "",
