@@ -34363,8 +34363,8 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "0 = Off, 1 = On. New in pmset output on recent macOS; the System Settings control, if there is one, hasn't been identified yet.",
-    "ai_generated": true,
+    "notes": "0 = Off, 1 = On. man pmset lists it as \"automatic restart on power connect\", next to autorestart. pmset rejects it on Apple silicon laptops, which have neither this key nor the matching PowerManagement plist key, so it is probably for desktop Macs. No System Settings control has been found.",
+    "ai_generated": false,
     "contributed_by_issue": 499,
     "value_map": {
       "0": "Off",
