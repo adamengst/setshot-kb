@@ -2736,15 +2736,21 @@
     "key": "AppleEnableSwipeNavigateWithScrolls",
     "source": "defaults",
     "value_type": "bool",
-    "description": "Swipe between pages using two fingers on a trackpad",
-    "ui_location": "System Settings \u2192 Trackpad \u2192 More Gestures \u2192 Swipe between pages",
+    "description": "Whether a two-finger scroll on the trackpad moves between pages",
+    "ui_location": "System Settings → Trackpad → More Gestures → Swipe between pages",
     "settings_url": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension?MoreGestures",
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": null,
-    "ai_generated": true,
-    "contributed_by_issue": null
+    "notes": "One of the two keys behind the Swipe between pages pop-up menu; it carries the two-finger choices. The three-finger half is com.apple.AppleMultitouchTrackpad TrackpadThreeFingerHorizSwipeGesture. Measured on macOS 27.3 by choosing each item in Trackpad → More Gestures → Swipe between pages (AppleEnableSwipeNavigateWithScrolls, TrackpadThreeFingerHorizSwipeGesture): Off = 0, 0; Scroll Left or Right with Two Fingers = 1, 0; Swipe with Three Fingers = 0, 1; Swipe with Two or Three Fingers = 1, 1.",
+    "ai_generated": false,
+    "contributed_by_issue": null,
+    "value_map": {
+      "1": "On",
+      "0": "Off",
+      "True": "On",
+      "False": "Off"
+    }
   },
   {
     "id": "globaldomain.AppleScrollAnimationEnabled",
@@ -20423,9 +20429,9 @@
   {
     "domain": "com.apple.AppleMultitouchTrackpad",
     "key": "TrackpadThreeFingerHorizSwipeGesture",
-    "description": "Trackpad: Swipe between full-screen apps with three fingers",
-    "ui_location": "Trackpad \u2192 More Gestures \u2192 Swipe between full-screen apps",
-    "settings_url": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension",
+    "description": "What a three-finger horizontal swipe on the trackpad does",
+    "ui_location": "System Settings → Trackpad → More Gestures",
+    "settings_url": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension?MoreGestures",
     "value_map": {
       "0": "Off",
       "1": "Swipe between pages",
@@ -20439,7 +20445,8 @@
     "id": "com.apple.applemultitouchtrackpad.trackpadthreefingerhorizswipegesture",
     "source": "defaults",
     "value_type": "string",
-    "ai_generated": false
+    "ai_generated": false,
+    "notes": "Written by both Swipe between pages (1 for its three-finger choices) and Swipe between full-screen apps (2 when that uses three fingers). The two-finger half of Swipe between pages is NSGlobalDomain AppleEnableSwipeNavigateWithScrolls. Measured on macOS 27.3 by choosing each item in Trackpad → More Gestures → Swipe between pages (AppleEnableSwipeNavigateWithScrolls, TrackpadThreeFingerHorizSwipeGesture): Off = 0, 0; Scroll Left or Right with Two Fingers = 1, 0; Swipe with Three Fingers = 0, 1; Swipe with Two or Three Fingers = 1, 1."
   },
   {
     "domain": "com.apple.AppleMultitouchTrackpad",
