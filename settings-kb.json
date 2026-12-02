@@ -21133,8 +21133,9 @@
     "contributed_by_issue": 495,
     "id": "com.apple.filevault.recoverykeyinvalid",
     "source": "defaults",
-    "value_type": "string",
-    "ai_generated": false
+    "value_type": "int",
+    "ai_generated": false,
+    "notes": "Stored in the user's ByHost com.apple.filevault plist as an integer. Measured on macOS 27.3 with FileVault on and a working personal recovery key: recoveryKeyInvalid = 0, and the same file's lastAnalyticsEvent recorded personalRecoveryKeyValid = 1. So 0 means the key is valid."
   },
   {
     "domain": "com.apple.filevault",
