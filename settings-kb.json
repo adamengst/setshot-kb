@@ -5338,14 +5338,14 @@
     "ui_location": "System Settings → General → Sharing → Bluetooth Sharing",
     "settings_url": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_BluetoothSharing",
     "value_map": {
-      "0": "Always Allow",
+      "0": "Accept and Save",
       "1": "Ask What to Do",
       "2": "Never Allow"
     },
     "icon_bundle_id": null,
     "min_macos": "13.0",
     "noise_reason": null,
-    "notes": "Stored in ByHost Bluetooth plist. 0/False=Always Allow, 1/True=Ask, 2=Never Allow. Value map may need verification.",
+    "notes": "Stored in the ByHost Bluetooth plist. Measured on macOS 27.3 by choosing each item in the When other devices browse menu: Accept and Save = 0, Ask What to Do = 1, Never Allow = 2. The value stayed at 1 while Bluetooth Sharing was off.",
     "contributed_by_issue": 437
   },
   {
