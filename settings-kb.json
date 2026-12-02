@@ -2976,8 +2976,8 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": null,
-    "ai_generated": true,
+    "notes": "Measured on macOS 27.3 by choosing each Secondary click option: two fingers = TrackpadRightClick 1, corner 0; bottom right corner = 0, 2; bottom left corner = 0, 1; Off = 0, 0.",
+    "ai_generated": false,
     "contributed_by_issue": 438,
     "value_map": {
       "True": "On",
@@ -34402,8 +34402,8 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": null,
-    "ai_generated": true,
+    "notes": "Measured on macOS 27.3 by choosing each Secondary click option: two fingers = TrackpadRightClick 1, corner 0; bottom right corner = 0, 2; bottom left corner = 0, 1; Off = 0, 0.",
+    "ai_generated": false,
     "contributed_by_issue": 438,
     "value_map": {
       "0": "Off",
