@@ -138,13 +138,13 @@
     "source": "pmset",
     "value_type": "int",
     "description": "Computer sleep timer: minutes of inactivity before the computer sleeps. This can differ between running on battery and being plugged in, so switching power sources between snapshots can make it look like it changed even though nothing was set differently.",
-    "ui_location": "Terminal: pmset sleep \u2014 modern macOS has no System Settings control for the computer sleep timer",
+    "ui_location": "System Settings → Battery → Options → Prevent automatic sleeping on power adapter when the display is off (Energy → Prevent automatic sleeping when the display is off on a desktop Mac); otherwise Terminal: pmset sleep",
     "settings_url": null,
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "Battery \u2192 Options holds Wake for network access and low power mode, not a sleep timer; desktop Macs get a display sleep control under Energy Saver and still none for computer sleep. Issue 272.",
-    "ai_generated": true,
+    "notes": "Battery → Options holds Wake for network access and low power mode, not a sleep timer; desktop Macs get a display sleep control under Energy Saver and still none for computer sleep. Issue 272. On the power adapter, 0 and 1 are set by the Prevent automatic sleeping switch (0 = on, 1 = off), measured on macOS 27.3; see pmset.ACPower.Sleep.",
+    "ai_generated": false,
     "contributed_by_issue": 173,
     "value_map": {
       "0": "Never"
@@ -444,17 +444,18 @@
     "key": "AC Power.sleep",
     "source": "pmset",
     "value_type": "int",
-    "description": "Minutes of inactivity before the computer sleeps, on the power adapter",
-    "ui_location": "Terminal: pmset sleep \u2014 modern macOS has no System Settings control for the computer sleep timer, on the power adapter",
-    "settings_url": null,
+    "description": "Whether the Mac is kept from sleeping on its own while on the power adapter. Any other number is a sleep timer in minutes, which only Terminal can set",
+    "ui_location": "System Settings → Battery → Options → Prevent automatic sleeping on power adapter when the display is off (Energy → Prevent automatic sleeping when the display is off on a desktop Mac)",
+    "settings_url": "x-apple.systempreferences:com.apple.Battery-Settings.extension",
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "Battery \u2192 Options holds Wake for network access and low power mode, not a sleep timer; desktop Macs get a display sleep control under Energy Saver and still none for computer sleep. Matches pmset.legacy.sleep, fixed under issue 272.",
-    "ai_generated": true,
+    "notes": "Measured on a MacBook Pro running macOS 27.3: turning the switch on set this to 0, turning it off set it back to 1. Desktop Macs use the same setting for the Energy pane's switch (see PowerManagement-ACSystemSleep). A value other than 0 or 1 is a timer in minutes set with pmset sleep.",
+    "ai_generated": false,
     "contributed_by_issue": 173,
     "value_map": {
-      "0": "Never"
+      "0": "Prevent automatic sleeping on",
+      "1": "Prevent automatic sleeping off"
     }
   },
   {
