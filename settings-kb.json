@@ -143,7 +143,7 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "Battery → Options holds Wake for network access and low power mode, not a sleep timer; desktop Macs get a display sleep control under Energy Saver and still none for computer sleep. Issue 272. On the power adapter, 0 and 1 are set by the Prevent automatic sleeping switch (0 = on, 1 = off), measured on macOS 27.3; see pmset.ACPower.Sleep.",
+    "notes": "Battery → Options holds Wake for network access and low power mode, not a sleep timer; desktop Macs get a display sleep control under Energy Saver and still none for computer sleep. Issue 272. On the power adapter, 0 and 1 are set by the Prevent automatic sleeping switch (0 = on, 1 = off), measured on macOS 27.3; see pmset.ACPower.Sleep. Also measured in a macOS 15.7.3 virtual machine, which has no battery and shows the desktop Energy pane: turning on Energy → Prevent automatic sleeping when the display is off set this to 0, turning it off set it back to 1.",
     "ai_generated": false,
     "contributed_by_issue": 173,
     "value_map": {
@@ -450,7 +450,7 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "Measured on a MacBook Pro running macOS 27.3: turning the switch on set this to 0, turning it off set it back to 1. Desktop Macs use the same setting for the Energy pane's switch (see PowerManagement-ACSystemSleep). A value other than 0 or 1 is a timer in minutes set with pmset sleep.",
+    "notes": "Measured on a MacBook Pro running macOS 27.3: turning the switch on set this to 0, turning it off set it back to 1. Desktop Macs use the same setting for the Energy pane's switch (see PowerManagement-ACSystemSleep). A value other than 0 or 1 is a timer in minutes set with pmset sleep. Also measured in a macOS 15.7.3 virtual machine, which has no battery and shows the desktop Energy pane: turning on Energy → Prevent automatic sleeping when the display is off set this to 0, turning it off set it back to 1.",
     "ai_generated": false,
     "contributed_by_issue": 173,
     "value_map": {
