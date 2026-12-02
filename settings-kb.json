@@ -5312,19 +5312,39 @@
     "value_type": "int",
     "noise": false,
     "ai_generated": false,
-    "description": "Bluetooth Sharing: When Receiving Items",
-    "ui_location": "System Settings \u2192 General \u2192 Sharing \u2192 Bluetooth Sharing",
+    "description": "Bluetooth Sharing: what happens when another device sends this Mac an item. Whether accepted items are saved or opened is a separate setting, OBEXOtherDataDisposition",
+    "ui_location": "System Settings → General → Sharing → Bluetooth Sharing",
     "settings_url": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_BluetoothSharing",
     "value_map": {
-      "0": "Ask What to Do",
-      "1": "Accept Automatically",
-      "2": "Never Accept"
+      "0": "Accept",
+      "1": "Ask What to Do",
+      "2": "Never Allow"
     },
     "icon_bundle_id": null,
     "min_macos": "13.0",
     "noise_reason": null,
-    "notes": "Stored in ByHost Bluetooth plist (UUID normalized to com.apple.Bluetooth). 0/False=Ask, 1/True=Accept, 2=Never.",
-    "contributed_by_issue": null
+    "notes": "Stored in the ByHost Bluetooth plist. Measured on macOS 27.3 by choosing each item in the When receiving items menu: Accept and Save = OBEXFileHandling 0 with OBEXOtherDataDisposition 0; Accept and Open = 0 with 1; Ask What to Do = 1, disposition unchanged; Never Allow = 2, disposition reset to 0.",
+    "contributed_by_issue": 437
+  },
+  {
+    "id": "bt-obex-other-data-disposition",
+    "domain": "com.apple.Bluetooth",
+    "key": "OBEXOtherDataDisposition",
+    "source": "plist",
+    "value_type": "int",
+    "description": "Bluetooth Sharing: whether items this Mac accepts are saved or opened. Applies when When receiving items is set to Accept and Save or Accept and Open",
+    "ui_location": "System Settings → General → Sharing → Bluetooth Sharing",
+    "settings_url": "x-apple.systempreferences:com.apple.Sharing-Settings.extension?Services_BluetoothSharing",
+    "noise": false,
+    "noise_reason": null,
+    "min_macos": "13.0",
+    "notes": "Stored in the ByHost Bluetooth plist. Measured on macOS 27.3 by choosing each item in the When receiving items menu: Accept and Save = OBEXFileHandling 0 with OBEXOtherDataDisposition 0; Accept and Open = 0 with 1; Ask What to Do = 1, disposition unchanged; Never Allow = 2, disposition reset to 0. Switching to Never Allow from Accept and Open reports a change here too.",
+    "ai_generated": false,
+    "contributed_by_issue": 437,
+    "value_map": {
+      "0": "Save",
+      "1": "Open"
+    }
   },
   {
     "id": "bt-obex-browse-handling",
