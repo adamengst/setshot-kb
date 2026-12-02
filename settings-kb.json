@@ -1315,21 +1315,30 @@
     ]
   },
   {
-    "id": "com.apple.applemultitouchtrackpad.trackpadfourfingerhoriz\u200bswipegesture",
+    "id": "com.apple.applemultitouchtrackpad.trackpadfourfingerhoriz​swipegesture",
     "domain": "com.apple.AppleMultitouchTrackpad",
     "key": "TrackpadFourFingerHorizSwipeGesture",
     "source": "defaults",
     "value_type": "int",
-    "description": "Trackpad: Swipe between full-screen apps with four or more fingers",
-    "ui_location": "Trackpad \u2192 More Gestures \u2192 Swipe between full-screen apps",
-    "settings_url": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension",
+    "description": "Whether a four-finger horizontal swipe on the trackpad moves between Spaces and full-screen apps",
+    "ui_location": "System Settings → Trackpad → More Gestures → Swipe between spaces",
+    "settings_url": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension?MoreGestures",
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": null,
+    "notes": "Measured on macOS 27.3 by choosing each item in Trackpad → More Gestures → Swipe between spaces (TrackpadThreeFingerHorizSwipeGesture, TrackpadFourFingerHorizSwipeGesture): Off = three-finger key not 2, four-finger 0; Swipe Left or Right with Three Fingers = three-finger 2, four-finger left as it was; Swipe Left or Right with Four Fingers = three-finger not 2, four-finger 2. So a four-finger 2 means On only when the three-finger key isn't also 2. The control is Swipe between full-screen apps on macOS 26.",
     "ai_generated": false,
     "contributed_by_issue": 156,
-    "value_map": null
+    "value_map": {
+      "0": "Off",
+      "2": "On"
+    },
+    "ui_location_overrides": [
+      {
+        "before_macos_major": 27,
+        "ui_location": "System Settings → Trackpad → More Gestures → Swipe between full-screen apps"
+      }
+    ]
   },
   {
     "id": "com.apple.driver.applebluetoothmultitouch.trackpad.trackpadfourfingerhoriz\u200bswipegesture",
@@ -20435,7 +20444,7 @@
     "value_map": {
       "0": "Off",
       "1": "Swipe between pages",
-      "2": "Swipe between full-screen apps",
+      "2": "Swipe between spaces (full-screen apps before macOS 27)",
       "True": "On",
       "False": "Off"
     },
@@ -20446,7 +20455,7 @@
     "source": "defaults",
     "value_type": "string",
     "ai_generated": false,
-    "notes": "Written by both Swipe between pages (1 for its three-finger choices) and Swipe between full-screen apps (2 when that uses three fingers). The two-finger half of Swipe between pages is NSGlobalDomain AppleEnableSwipeNavigateWithScrolls. Measured on macOS 27.3 by choosing each item in Trackpad → More Gestures → Swipe between pages (AppleEnableSwipeNavigateWithScrolls, TrackpadThreeFingerHorizSwipeGesture): Off = 0, 0; Scroll Left or Right with Two Fingers = 1, 0; Swipe with Three Fingers = 0, 1; Swipe with Two or Three Fingers = 1, 1."
+    "notes": "Written by both Swipe between pages (1 for its three-finger choices) and Swipe between full-screen apps (2 when that uses three fingers). The two-finger half of Swipe between pages is NSGlobalDomain AppleEnableSwipeNavigateWithScrolls. Measured on macOS 27.3 by choosing each item in Trackpad → More Gestures → Swipe between pages (AppleEnableSwipeNavigateWithScrolls, TrackpadThreeFingerHorizSwipeGesture): Off = 0, 0; Scroll Left or Right with Two Fingers = 1, 0; Swipe with Three Fingers = 0, 1; Swipe with Two or Three Fingers = 1, 1. Measured on macOS 27.3 by choosing each item in Trackpad → More Gestures → Swipe between spaces (TrackpadThreeFingerHorizSwipeGesture, TrackpadFourFingerHorizSwipeGesture): Off = three-finger key not 2, four-finger 0; Swipe Left or Right with Three Fingers = three-finger 2, four-finger left as it was; Swipe Left or Right with Four Fingers = three-finger not 2, four-finger 2. So a four-finger 2 means On only when the three-finger key isn't also 2. The control is Swipe between full-screen apps on macOS 26."
   },
   {
     "domain": "com.apple.AppleMultitouchTrackpad",
