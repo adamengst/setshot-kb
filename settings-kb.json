@@ -34399,17 +34399,23 @@
     "key": "",
     "source": "plist",
     "value_type": "string",
-    "description": "An app that Siri and Apple Intelligence aren't allowed to learn from, listed by bundle identifier",
-    "ui_location": "System Settings → Siri",
+    "description": "An app added to Siri's Excluded Apps, so Siri and Apple Intelligence don't learn from it, listed by bundle identifier",
+    "ui_location": "System Settings → Siri → Excluded Apps",
     "settings_url": "x-apple.systempreferences:com.apple.Siri-Settings.extension",
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "One array element per app with learning turned off. The submitter turned it off for Notes and Claude.",
+    "notes": "One array element per excluded app. Measured on macOS 27.3: adding Notes on the Excluded Apps screen created DisabledBundlesFromSiriTCC = (\"com.apple.Notes\"). On macOS 26 the same per-app choice is in a dialog opened by the Siri Suggestions & Privacy button.",
     "ai_generated": false,
     "contributed_by_issue": 496,
     "value_map": null,
-    "key_prefix": "DisabledBundlesFromSiriTCC["
+    "key_prefix": "DisabledBundlesFromSiriTCC[",
+    "ui_location_overrides": [
+      {
+        "before_macos_major": 27,
+        "ui_location": "System Settings → Siri → Siri Suggestions & Privacy"
+      }
+    ]
   },
   {
     "id": "multitouch.TrackpadCornerSecondaryClick",
