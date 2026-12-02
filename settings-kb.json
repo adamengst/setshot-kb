@@ -34405,7 +34405,7 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "One array element per excluded app. Measured on macOS 27.3: adding Notes on the Excluded Apps screen created DisabledBundlesFromSiriTCC = (\"com.apple.Notes\"). On macOS 26 the same per-app choice is in a dialog opened by the Siri Suggestions & Privacy button.",
+    "notes": "One array element per excluded app. Measured on macOS 27.3: adding Notes on the Excluded Apps screen created DisabledBundlesFromSiriTCC = (\"com.apple.Notes\"). On macOS 26 the same per-app choice is in a dialog opened by the Siri Suggestions & Privacy button in Apple Intelligence & Siri.",
     "ai_generated": false,
     "contributed_by_issue": 496,
     "value_map": null,
@@ -34413,7 +34413,7 @@
     "ui_location_overrides": [
       {
         "before_macos_major": 27,
-        "ui_location": "System Settings → Siri → Siri Suggestions & Privacy"
+        "ui_location": "System Settings → Apple Intelligence & Siri → Siri Suggestions & Privacy"
       }
     ]
   },
