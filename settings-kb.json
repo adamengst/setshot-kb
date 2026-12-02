@@ -175,18 +175,18 @@
     "key": "disksleep",
     "source": "pmset",
     "value_type": "int",
-    "description": "Hard disk sleep: puts spinning hard drives to sleep when inactive (0 = disabled). This and other Battery \u2192 Options settings can differ between running on battery and being plugged in, so switching power sources between snapshots can make this look like it changed even though you didn't touch it.",
-    "ui_location": "System Settings \u2192 Battery \u2192 Options \u2192 Put hard disks to sleep when possible",
+    "description": "Hard disk sleep: puts spinning hard drives to sleep when inactive (0 = disabled). This and other Battery → Options settings can differ between running on battery and being plugged in, so switching power sources between snapshots can make this look like it changed even though you didn't touch it.",
+    "ui_location": "System Settings → Energy → Put hard disks to sleep when possible (desktop Macs); laptops have no control, only Terminal: pmset disksleep",
     "settings_url": "x-apple.systempreferences:com.apple.Battery-Settings.extension",
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "0 = disabled. Primarily affects Macs with spinning hard drives. Kept for snapshots taken by SetShot 1.0b26 and earlier, which ran `pmset -g` and so recorded only the power profile in use, under the bare key. Newer snapshots use `pmset -g custom` and record both profiles under `AC Power.` and `Battery Power.` keys, which have their own entries.",
-    "ai_generated": true,
+    "notes": "Primarily affects Macs with spinning hard drives. Kept for snapshots taken by SetShot 1.0b26 and earlier, which ran `pmset -g` and so recorded only the power profile in use, under the bare key. Newer snapshots use `pmset -g custom` and record both profiles under `AC Power.` and `Battery Power.` keys, which have their own entries. Measured: the Energy switch writes 10 when on and 0 when off, on a 2020 iMac running macOS 26.7.3 and in a macOS 15.7.3 virtual machine. A MacBook Pro running macOS 27.3 has no such switch in Battery → Options and reads 10, the default, on both power sources. Other values are timers in minutes set with pmset disksleep.",
+    "ai_generated": false,
     "contributed_by_issue": 150,
     "value_map": {
       "0": "Off",
-      "1": "On"
+      "10": "On"
     }
   },
   {
@@ -486,17 +486,18 @@
     "key": "AC Power.disksleep",
     "source": "pmset",
     "value_type": "int",
-    "description": "Minutes of inactivity before hard disks are put to sleep, on the power adapter",
-    "ui_location": "System Settings \u2192 Battery \u2192 Options (laptops) / Energy \u2192 Put hard disks to sleep when possible (desktop Macs)",
+    "description": "Whether hard disks are put to sleep when possible, on the power adapter. Any number other than 0 or 10 is a timer in minutes set in Terminal",
+    "ui_location": "System Settings → Energy → Put hard disks to sleep when possible (desktop Macs); laptops have no control, only Terminal: pmset disksleep",
     "settings_url": "x-apple.systempreferences:com.apple.Battery-Settings.extension",
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "Value is in minutes. 0 = Never. Primarily affects Macs with spinning hard drives.",
-    "ai_generated": true,
+    "notes": "Measured: the Energy switch writes 10 when on and 0 when off, on a 2020 iMac running macOS 26.7.3 and in a macOS 15.7.3 virtual machine. A MacBook Pro running macOS 27.3 has no such switch in Battery → Options and reads 10, the default, on both power sources. Other values are timers in minutes set with pmset disksleep.",
+    "ai_generated": false,
     "contributed_by_issue": 150,
     "value_map": {
-      "0": "Never"
+      "0": "Off",
+      "10": "On"
     }
   },
   {
@@ -506,13 +507,13 @@
     "source": "pmset",
     "value_type": "int",
     "description": "Minutes of inactivity before hard disks are put to sleep, on battery",
-    "ui_location": "System Settings \u2192 Battery \u2192 Options \u2192 Put hard disks to sleep when possible",
-    "settings_url": "x-apple.systempreferences:com.apple.Battery-Settings.extension",
+    "ui_location": "Terminal: pmset -b disksleep. Laptops have no System Settings control for it",
+    "settings_url": null,
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "Value is in minutes. 0 = Never. Primarily affects Macs with spinning hard drives.",
-    "ai_generated": true,
+    "notes": "Measured: the Energy switch writes 10 when on and 0 when off, on a 2020 iMac running macOS 26.7.3 and in a macOS 15.7.3 virtual machine. A MacBook Pro running macOS 27.3 has no such switch in Battery → Options and reads 10, the default, on both power sources. Other values are timers in minutes set with pmset disksleep.",
+    "ai_generated": false,
     "contributed_by_issue": 150,
     "value_map": {
       "0": "Never"
