@@ -27048,11 +27048,22 @@
     "key_prefix": "kTCCServiceAccessibility/",
     "source": "tcc",
     "value_type": "int",
-    "description": "Accessibility access, called Device Control and Data Access on macOS 27, for {subject}",
-    "ui_location": "System Settings \u2192 Privacy & Security \u2192 Accessibility, or Device Control and Data Access on macOS 27",
+    "description": "Permission for {subject} to control your Mac and other apps",
+    "ui_location": "System Settings \u2192 Privacy & Security \u2192 System & App Protection Override, or Accessibility for assistive apps",
+    "ui_location_overrides": [
+      {
+        "before_macos_major": 27,
+        "ui_location": "System Settings \u2192 Privacy & Security \u2192 Accessibility"
+      },
+      {
+        "before_macos_major": 28,
+        "before_macos": "27.3",
+        "ui_location": "System Settings \u2192 Privacy & Security \u2192 Device Control and Data Access"
+      }
+    ],
     "settings_url": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
     "value_map": {
-      "0": "Denied",
+      "0": "Off",
       "1": "Unknown",
       "2": "Allowed",
       "3": "Limited"
@@ -27060,7 +27071,7 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "per-user grant. The key is the requesting app's bundle ID or executable path. Requires Full Disk Access for SetShot to read.",
+    "notes": "per-user grant. The key is the requesting app's bundle ID or executable path. Requires Full Disk Access for SetShot to read. The pane is Accessibility before macOS 27, Device Control and Data Access in 27.0 to 27.2, and from 27.3 split into System & App Protection Override and Accessibility (assistive apps with an entitlement). Removing an app from System & App Protection Override on 27.3 removed its kTCCServiceAccessibility row. Whether the 27.3 Accessibility pane uses the same service is not yet measured; if it does, SetShot cannot tell the two panes apart.",
     "ai_generated": false,
     "contributed_by_issue": 457
   },
@@ -27600,11 +27611,22 @@
     "key_prefix": "kTCCServiceAccessibility/",
     "source": "tcc",
     "value_type": "int",
-    "description": "Accessibility access, called Device Control and Data Access on macOS 27, for {subject}",
-    "ui_location": "System Settings \u2192 Privacy & Security \u2192 Accessibility, or Device Control and Data Access on macOS 27",
+    "description": "Permission for {subject} to control your Mac and other apps",
+    "ui_location": "System Settings \u2192 Privacy & Security \u2192 System & App Protection Override, or Accessibility for assistive apps",
+    "ui_location_overrides": [
+      {
+        "before_macos_major": 27,
+        "ui_location": "System Settings \u2192 Privacy & Security \u2192 Accessibility"
+      },
+      {
+        "before_macos_major": 28,
+        "before_macos": "27.3",
+        "ui_location": "System Settings \u2192 Privacy & Security \u2192 Device Control and Data Access"
+      }
+    ],
     "settings_url": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
     "value_map": {
-      "0": "Denied",
+      "0": "Off",
       "1": "Unknown",
       "2": "Allowed",
       "3": "Limited"
@@ -27612,9 +27634,31 @@
     "noise": false,
     "noise_reason": null,
     "min_macos": "13.0",
-    "notes": "system-wide grant. The key is the requesting app's bundle ID or executable path. Requires Full Disk Access for SetShot to read.",
+    "notes": "system-wide grant. The key is the requesting app's bundle ID or executable path. Requires Full Disk Access for SetShot to read. The pane is Accessibility before macOS 27, Device Control and Data Access in 27.0 to 27.2, and from 27.3 split into System & App Protection Override and Accessibility (assistive apps with an entitlement). Removing an app from System & App Protection Override on 27.3 removed its kTCCServiceAccessibility row. Whether the 27.3 Accessibility pane uses the same service is not yet measured; if it does, SetShot cannot tell the two panes apart.",
     "ai_generated": false,
     "contributed_by_issue": 457
+  },
+  {
+    "id": "tcc.system.AccessibilityPerTarget",
+    "domain": "TCC-system",
+    "key": "",
+    "key_prefix": "kTCCServiceAccessibilityPerTarget/",
+    "source": "tcc",
+    "value_type": "int",
+    "description": "Permission for {subject} to control {target}",
+    "ui_location": "System Settings \u2192 Privacy & Security \u2192 System & App Protection Override",
+    "settings_url": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
+    "value_map": {
+      "2": "At Any Time",
+      "3": "Only chosen apps",
+      "7": "Ask First"
+    },
+    "noise": false,
+    "noise_reason": null,
+    "min_macos": "27.3",
+    "notes": "Measured on macOS 27.3 by limiting Automator to Preview (Ask First = 7) and Disk Utility (At Any Time = 2). One row per controlled app, read from fine_grained_table_kTCCServiceAccessibilityPerTarget. App versions before 1.1 record only the access row, whose value is 3 and which names no controlled app. Requires Full Disk Access for SetShot to read.",
+    "ai_generated": false,
+    "contributed_by_issue": null
   },
   {
     "id": "tcc.system.PostEvent",
