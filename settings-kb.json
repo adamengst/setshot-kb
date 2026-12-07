@@ -34647,5 +34647,23 @@
     "ai_generated": false,
     "contributed_by_issue": 509,
     "value_map": null
+  },
+  {
+    "id": "spotlight-action-quick-keys",
+    "domain": "com.apple.Spotlight",
+    "key": "",
+    "key_prefix": "SSActionKeyboardAliasStoreKey.",
+    "source": "plist",
+    "value_type": "string",
+    "description": "Spotlight Quick Keys for the {subject} action",
+    "ui_location": "Spotlight → Actions (⌘3) → select the action → Add Quick Keys",
+    "settings_url": null,
+    "noise": false,
+    "noise_reason": null,
+    "min_macos": "26.0",
+    "notes": "The value is the abbreviation typed in Spotlight to run the action. The key names the action by its identifier, such as com.apple.shortcuts.is.workflow.actions.file.createfolder.",
+    "ai_generated": false,
+    "contributed_by_issue": 513,
+    "value_map": null
   }
 ]
