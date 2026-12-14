@@ -34704,5 +34704,45 @@
     "ai_generated": true,
     "contributed_by_issue": 523,
     "value_map": null
+  },
+  {
+    "id": "globaldomain.AppleEnableTouchSwipeNavigate",
+    "domain": "NSGlobalDomain",
+    "key": "AppleEnableTouchSwipeNavigate",
+    "source": "defaults",
+    "value_type": "bool",
+    "description": "Whether swiping left or right with one finger on a touch display moves between pages",
+    "ui_location": "System Settings → Touch → Swipe between pages",
+    "settings_url": "x-apple.systempreferences:com.apple.Touch-Settings.extension",
+    "noise": false,
+    "noise_reason": null,
+    "min_macos": "27.3",
+    "ai_generated": false,
+    "notes": "Identified from the macOS 27.3 Touch settings extension (TouchExtension.appex, com.apple.Touch-Settings.extension), whose SwipeBetweenPagesModel uses this key and whose strings name the gesture. Not measured: the pane needs a touch display or Sidecar. The trackpad and Magic Mouse equivalents are AppleEnableSwipeNavigateWithScrolls and AppleEnableMouseSwipeNavigateWithScrolls.",
+    "contributed_by_issue": 492,
+    "value_map": {
+      "1": "On",
+      "0": "Off",
+      "True": "On",
+      "False": "Off"
+    }
+  },
+  {
+    "id": "universalaccess.APIUsageLiveActivityHiddenClients",
+    "domain": "com.apple.universalaccess",
+    "key": "",
+    "key_prefix": "APIUsageLiveActivityHiddenClients[",
+    "source": "plist",
+    "value_type": "string",
+    "description": "The {subject} app with Live Activities turned off, so the menu bar doesn't show a Live Activity when the app uses its permission to control your Mac",
+    "ui_location": "System Settings → Privacy & Security → System & App Protection Override → Live Activities",
+    "settings_url": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
+    "noise": false,
+    "noise_reason": null,
+    "min_macos": "27.3",
+    "ai_generated": false,
+    "notes": "A list of bundle identifiers. Inferred, not measured: the per-app Live Activities switch first appeared in the 27.3 release candidate (daringfireball.net, 8 Dec 2026), this key was first submitted the next day, and all four apps in that submission use the permission. The key is absent from build 26C5056a. Confirm by turning one app's switch off on a later build.",
+    "contributed_by_issue": 522,
+    "value_map": null
   }
 ]
