@@ -34665,5 +34665,44 @@
     "ai_generated": false,
     "contributed_by_issue": 513,
     "value_map": null
+  },
+  {
+    "id": "games-autoplay-video",
+    "domain": "com.apple.games",
+    "key": "AutoPlayVideoSetting",
+    "key_prefix": null,
+    "source": "defaults",
+    "value_type": "string",
+    "description": "Automatically play preview videos in the Games app",
+    "ui_location": "Games \u2192 Settings \u2192 Video Autoplay",
+    "settings_url": null,
+    "noise": false,
+    "noise_reason": null,
+    "min_macos": "26.0",
+    "notes": null,
+    "ai_generated": true,
+    "contributed_by_issue": 523,
+    "value_map": {
+      "on": "On",
+      "off": "Off"
+    }
+  },
+  {
+    "id": "gameoverlayui-noise",
+    "domain": "com.apple.GameOverlayUI",
+    "key": "",
+    "key_prefix": "",
+    "source": "defaults",
+    "value_type": "any",
+    "description": null,
+    "ui_location": null,
+    "settings_url": null,
+    "noise": true,
+    "noise_reason": "Game Overlay background state: its own copy of Games app defaults, account ID, onboarding date and time zone",
+    "min_macos": null,
+    "notes": null,
+    "ai_generated": true,
+    "contributed_by_issue": 523,
+    "value_map": null
   }
 ]
