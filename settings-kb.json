@@ -34740,7 +34740,7 @@
     "key_prefix": "APIUsageLiveActivityHiddenClients[",
     "source": "plist",
     "value_type": "string",
-    "description": "The {subject} app with its Live Activity turned off, so the menu bar doesn't show a Live Activity when the app uses its permission to control your Mac. An app may be listed by a bundle identifier that differs from its name: com.knollsoft.Hookshot is Rectangle Pro.",
+    "description": "The {subject} app with its Live Activity turned off, so the menu bar doesn't show a Live Activity when the app uses its permission to control your Mac.",
     "ui_location": "System Settings \u2192 Privacy & Security \u2192 System & App Protection Override \u2192 (app) \u2192 Live Activity",
     "settings_url": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
     "noise": false,
