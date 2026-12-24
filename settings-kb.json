@@ -29329,7 +29329,7 @@
     "key_prefix": "",
     "source": "scutil",
     "value_type": "string",
-    "description": "Whether a network service \u2014 Wi-Fi, Ethernet, Thunderbolt Bridge \u2014 is enabled. A service appearing that you did not create is worth investigating. VPNs are reported separately.",
+    "description": "Whether a network service, such as Wi-Fi, Ethernet or Thunderbolt Bridge, is enabled. macOS can add one itself when you connect an Ethernet adapter, a dock or an iPhone. A service that appears when you haven't connected anything new is worth investigating. VPNs are reported separately.",
     "ui_location": "System Settings \u2192 Network",
     "settings_url": "x-apple.systempreferences:com.apple.Network-Settings.extension",
     "value_map": null,
@@ -29338,7 +29338,8 @@
     "min_macos": "13.0",
     "notes": "From `networksetup -listallnetworkservices`; the key is the service name as it appears in System Settings.",
     "ai_generated": false,
-    "contributed_by_issue": null
+    "contributed_by_issue": 551,
+    "icon_bundle_id": "com.apple.Network-Settings.extension"
   },
   {
     "id": "netconnection.service",
@@ -34739,15 +34740,15 @@
     "key_prefix": "APIUsageLiveActivityHiddenClients[",
     "source": "plist",
     "value_type": "string",
-    "description": "The {subject} app with Live Activities turned off, so the menu bar doesn't show a Live Activity when the app uses its permission to control your Mac",
-    "ui_location": "System Settings → Privacy & Security → System & App Protection Override → Live Activities",
+    "description": "The {subject} app with its Live Activity turned off, so the menu bar doesn't show a Live Activity when the app uses its permission to control your Mac. An app may be listed by a bundle identifier that differs from its name: com.knollsoft.Hookshot is Rectangle Pro.",
+    "ui_location": "System Settings \u2192 Privacy & Security \u2192 System & App Protection Override \u2192 (app) \u2192 Live Activity",
     "settings_url": "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
     "noise": false,
     "noise_reason": null,
     "min_macos": "27.3",
     "ai_generated": false,
     "notes": "A list of bundle identifiers. Inferred, not measured: the per-app Live Activities switch first appeared in the 27.3 release candidate (daringfireball.net, 8 Dec 2026), this key was first submitted the next day, and all four apps in that submission use the permission. The key is absent from build 26C5056a. Confirm by turning one app's switch off on a later build.",
-    "contributed_by_issue": 522,
+    "contributed_by_issue": 549,
     "value_map": null
   },
   {
